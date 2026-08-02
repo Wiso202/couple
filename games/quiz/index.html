@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Compatibilité & Fantasmes — Complices</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="../../css/style.css">
+<style>
+  .q-card { margin-bottom: 1.5rem; }
+  .q-card h4 { font-size: 1.05rem; margin-bottom: 0.75rem; }
+  .q-scale { display: flex; align-items: center; gap: 1rem; }
+  .q-scale input[type="range"] { flex-grow: 1; accent-color: var(--gold); }
+  .q-scale .val { font-family: var(--font-mono); color: var(--gold-soft); width: 2rem; text-align:center; }
+  .q-choices { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .q-choice-btn {
+    border: 1px solid rgba(212,168,87,0.3); background: rgba(28,18,32,0.5);
+    color: var(--cream); border-radius: 999px; padding: 0.45rem 1rem; cursor: pointer; font-size: 0.9rem;
+  }
+  .q-choice-btn.selected { background: linear-gradient(135deg, var(--bordeaux-bright), var(--bordeaux)); border-color: transparent; }
+  .status-pill { font-family: var(--font-mono); font-size: 0.75rem; padding: 0.2rem 0.6rem; border-radius: 999px; }
+  .status-pill.waiting { background: rgba(212,168,87,0.12); color: var(--gold-soft); }
+  .status-pill.done { background: rgba(107,63,92,0.3); color: var(--cream-dim); }
+  .match-score { text-align:center; padding: 2rem; }
+  .match-score .pct { font-size: 3.5rem; color: var(--gold-soft); }
+  .compare-row { display:flex; justify-content:space-between; padding: 0.6rem 0; border-bottom: 1px solid rgba(212,168,87,0.1); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+
+<div class="cg-aurora"><span></span><span></span><span></span></div>
+<div class="cg-grain"></div>
+
+
+<nav class="cg-navbar">
+  <div class="brand"><a href="../../index.html" style="color:var(--cream);">Complices</a> <span>&hearts;</span></div>
+  <div id="room-badge"></div>
+</nav>
+
+<div class="cg-game-shell">
+  <h1 class="display text-center" style="font-size:2.2rem;">💫 Compatibilité & Fantasmes</h1>
+  <p class="text-center" style="color:var(--cream-dim);">Répondez chacun de votre côté, en privé. Les réponses ne se révèlent que quand vous avez tous les deux terminé.</p>
+
+  <div id="quiz-form" class="cg-panel"></div>
+
+  <div class="text-center mt-4">
+    <button class="btn btn-cg btn-cg-primary btn-lg" id="submit-quiz-btn">Valider mes réponses</button>
+    <span id="submit-status" class="status-pill waiting ms-2" style="display:none;"></span>
+  </div>
+
+  <div id="reveal-section" class="cg-panel mt-4" style="display:none;">
+    <div class="match-score">
+      <div style="color:var(--cream-dim); text-transform:uppercase; letter-spacing:0.08em; font-size:0.85rem;">Match de compatibilité</div>
+      <div class="pct display" id="match-pct">--%</div>
+    </div>
+    <div id="compare-list"></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../../js/supabase-client.js"></script>
+<script src="quiz.js"></script>
+</body>
+</html>

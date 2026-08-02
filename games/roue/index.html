@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Roue du Désir — Complices</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="../../css/style.css">
+<style>
+  .wheel-wrap { position: relative; display: flex; justify-content: center; margin: 2rem 0; }
+  #wheel-canvas { filter: drop-shadow(0 15px 40px rgba(0,0,0,0.5)); }
+  .pointer {
+    position: absolute; top: -6px; left: 50%; transform: translateX(-50%);
+    width: 0; height: 0;
+    border-left: 14px solid transparent;
+    border-right: 14px solid transparent;
+    border-top: 26px solid var(--gold);
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+    z-index: 2;
+  }
+  .result-banner {
+    text-align: center; padding: 1.5rem; margin-top: 1.5rem;
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, rgba(178,58,92,0.25), rgba(212,168,87,0.15));
+    border: 1px solid rgba(212,168,87,0.35);
+    display: none;
+  }
+  .segment-row { display:flex; gap:0.5rem; margin-bottom:0.5rem; align-items:center; }
+  .segment-row input[type="text"] {
+    background: rgba(28,18,32,0.6); border:1px solid rgba(212,168,87,0.25);
+    color: var(--cream); border-radius: 8px; padding: 0.4rem 0.7rem; flex-grow:1;
+  }
+  .segment-row select {
+    background: rgba(28,18,32,0.6); border:1px solid rgba(212,168,87,0.25);
+    color: var(--cream); border-radius: 8px; padding: 0.4rem 0.5rem;
+  }
+  .remove-seg { color: var(--bordeaux-bright); cursor:pointer; background:none; border:none; font-size:1.2rem; }
+</style>
+</head>
+<body>
+
+<div class="cg-aurora"><span></span><span></span><span></span></div>
+<div class="cg-grain"></div>
+
+
+<nav class="cg-navbar">
+  <div class="brand"><a href="../../index.html" style="color:var(--cream);">Complices</a> <span>&hearts;</span></div>
+  <div id="room-badge"></div>
+</nav>
+
+<div class="cg-game-shell">
+  <h1 class="display text-center" style="font-size:2.2rem;">🎡 Roue du Désir</h1>
+  <p class="text-center" style="color:var(--cream-dim);">Un joueur lance la roue, le résultat s'affiche instantanément chez les deux.</p>
+
+  <div class="wheel-wrap">
+    <div class="pointer"></div>
+    <canvas id="wheel-canvas" width="420" height="420"></canvas>
+  </div>
+
+  <div class="text-center">
+    <button class="btn btn-cg btn-cg-primary btn-lg" id="spin-btn">Lancer la roue</button>
+  </div>
+
+  <div class="result-banner" id="result-banner">
+    <div style="color:var(--cream-dim); font-size:0.85rem; text-transform:uppercase; letter-spacing:0.08em;">Résultat</div>
+    <div class="display" id="result-text" style="font-size:1.8rem; color:var(--gold-soft);"></div>
+    <div id="result-meta" style="color:var(--cream-dim); font-size:0.85rem; margin-top:0.5rem;"></div>
+  </div>
+
+  <div class="cg-panel mt-5">
+    <h3 style="font-size:1.2rem;">Personnaliser les segments</h3>
+    <p style="color:var(--cream-dim); font-size:0.9rem;">Ajoutez, modifiez ou supprimez les cases de la roue. Les changements sont partagés avec ta partenaire.</p>
+    <div id="segments-list"></div>
+    <button class="btn btn-cg btn-cg-outline btn-sm mt-2" id="add-segment-btn">+ Ajouter une case</button>
+    <div class="mt-3">
+      <button class="btn btn-cg btn-cg-gold btn-sm" id="save-segments-btn">Enregistrer les segments</button>
+      <span id="save-confirm" style="color:var(--gold-soft); font-size:0.85rem; margin-left:0.75rem; display:none;">✓ Enregistré</span>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../../js/supabase-client.js"></script>
+<script src="roue.js"></script>
+</body>
+</html>
